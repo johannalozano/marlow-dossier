@@ -78,12 +78,13 @@ It doesn't end at Elena. Committee comes after, then the minute and the Ledger b
 | Wed 14: Rereads the email, $600k to Ortega | Delete | Second reread of a fact available Monday |
 | Thu 15: Reads parent financials, 34% subsidiary | Automate | Agent: footnote buried in a PDF |
 | Thu 15: Searches for the subsidiary accounts | Automate | Code: document lookup |
-| Thu 15: Asks Marcus, no reply | Human | Client-facing. System drafts, she sends |
+| Thu 15: Asks Marcus, no reply | Human | Client-facing. System flags the missing accounts, she writes and sends |
 | Fri 16: Opens the draft copied from 2025 | Delete | How "waiver on file" survived a year |
 | Fri 16: Rechecks screening | Automate | Code: watch for the change, don't re-look |
 | Fri 16: Searches again for the pack | Automate | Code: same watch |
-| Fri 16: Checks the committee slot | Automate | Code: a read. Confirming it stays human |
+| Fri 16: Checks the committee slot | Human | No pilot tool reads a calendar. A person checks and confirms it |
 | Fri 16: Reopens the draft, recommendation blank | Human | Judgment, then her signature |
+| New: Writes the staging draft | Automate | Code: memo.draft, the only write. Without it nothing reaches Priya |
 
 ## Scores
 
@@ -101,7 +102,6 @@ A tick means the step scores high on that question.
 | Thu 15: Searches for the subsidiary accounts |  | ✓ | ✓ | ✓ | ✓ | 4 |
 | Fri 16: Rechecks screening |  | ✓ | ✓ | ✓ | ✓ | 4 |
 | Fri 16: Searches again for the pack |  | ✓ | ✓ | ✓ | ✓ | 4 |
-| Fri 16: Checks the committee slot |  |  |  |  | ✓ | 1 |
 
 ## The step to build first
 
