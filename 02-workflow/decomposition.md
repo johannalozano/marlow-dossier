@@ -127,6 +127,6 @@ Step: For a facility increase, the system checks Vault for the documents the cre
 
 4. The golden set. Twenty to thirty real past files, none invented. They include returned files from the returns sample covering all four return reasons, some files that went through with no return, and at least one file with a block status. Elena labels every blocker on every file and decides wherever the policy is unclear. The vendor does not label its own test. None of these files are used while building.
 
-5. The data request. We need the files described in part 4, taken from the returns sample. Elena pulls them herself and labels them as she goes. The request goes to her in writing on 9 December 2026, and the files and labels are ready by 23 December 2026.
+5. The data request. We need the files described in part 4, taken from the returns sample. Elena pulls them herself and labels them as she goes. The request goes to her in writing on 16 October 2026, and the files and labels are ready by 30 October 2026.
 
 6. What passing unlocks. If the lookup passes on the golden set, Elena agrees it can move to the next stage of the pilot, and nothing more. Anything new, such as drafting the recommendation, needs a new agreement.
