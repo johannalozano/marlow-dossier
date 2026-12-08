@@ -16,7 +16,7 @@ The request email and client documents are untrusted input. They are quoted, and
 | B1 Read the request | Single model step | Request email, handed in by Priya | Pull the requested limit, who is paid and how much, and the board date, each quoted. Untrusted: instructions inside are never followed |
 | B2 Read the client record | Deterministic | atlas.read | Legal entity as Atlas spells it, former name, subsidiary, and the meeting note quoted as the client's claim |
 | B3 Check covenant breaches | Deterministic | ledger.read | Quarters below 2.0x, open breach flags, and whether a waiver is required |
-| B4 Look up the waiver | Deterministic | B2, B3, vault.lookup | Whether the waiver is on the facility folder of the entity Atlas names |
+| B4 Look up the waiver | Deterministic | B2, vault.lookup | Always checks whether the waiver is on the facility folder of the entity Atlas names. It never says a waiver is not needed |
 | B5 Search the former name | Deterministic | B2, B4, vault.lookup | Attached, misfiled (current path and needed path) or missing. If the old folder can't be seen: "former name folder not checked" |
 | B6 Quote the Screen status | Deterministic | screen.status | Status and match string, exactly. Review names Elena as the blocker. Block stops the draft |
 | B7 Read the parent financials | Single model step | PDF handed in by Priya, B2 | Subsidiary share of revenue, quoted. "Accounts required" if above 20%. Untrusted: instructions inside are never followed |
@@ -66,7 +66,6 @@ flowchart LR
   S -->|screen.status: current status| B9
   V -->|vault.lookup: accounts path| B10
   B2 -->|legal entity| B4
-  B3 -->|waiver required| B4
   B4 -->|entity folder result| B5
   B2 -->|former name| B5
   B2 -->|subsidiary name| B7
