@@ -167,7 +167,7 @@ Outbound goes only to: the staging draft. The two AI blocks also send email and 
 
 ## Off switch
 
-Who turns the draft off the same day, without the model agreeing: Sam Okonkwo (proposed, to confirm with Dana Ruiz: no case file names who holds the off switch during the pilot)
+Who turns the draft off the same day, without the model agreeing: I propose Sam Okonkwo, who runs onboarding operations and will own the desk after handover, so the control stays in the same hands when I leave. Priya can stop using a draft at any time and reports problems to Sam. The letter names nobody, so this needs Dana Ruiz's approval.
 
 What the relationship manager does that hour: stops using the draft, builds the file by hand from the systems, and still stops on a Screen `review`.
 
@@ -176,5 +176,5 @@ What the relationship manager does that hour: stops using the draft, builds the 
 | Decision | Signs | Does not sign |
 |---|---|---|
 | Screen, and the policy holes | Elena Voss (`marlow/cast.md`: "Clears or escalates Screen. Returns a memo that breaks policy.") | Priya Shah |
-| The off switch | Sam Okonkwo, to be confirmed (`marlow/cast.md`: "Owns the desk after handover") | The engineer |
+| The off switch | Sam Okonkwo, proposed, needs Dana's approval (`marlow/cast.md`: "Owns the desk after handover") | The engineer |
 | The spend | Dana Ruiz (`marlow/cast.md`: "Pays for the pilot") | Sam Okonkwo |
