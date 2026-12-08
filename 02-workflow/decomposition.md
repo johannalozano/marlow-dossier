@@ -61,29 +61,29 @@ It doesn't end at Elena. Committee comes after, then the minute and the Ledger b
 
 | Step | Mark | Why |
 |---|---|---|
-| Mon 12: Reads Marcus's request, highlighting the increase | _____ |  |
-| Mon 12: Tells Dana it is a straight increase | _____ |  |
-| Mon 12: Checks the client record and her 3 September meeting note | _____ |  |
-| Mon 12: Returns to the email, does not ask who the logistics company is | _____ |  |
-| Tue 13: Finds the Q3 2024 breach, flag still open | _____ |  |
-| Tue 13: Searches Harbor & Co for the waiver, not there | _____ |  |
-| Tue 13: Gets Elena's message asking where the waiver is | _____ |  |
-| Tue 13: Finds the signed waiver under Harbor Logistics | _____ |  |
-| Tue 13: Goes to "Move to…" but does not move it | _____ |  |
-| Wed 14: Reads case NS-4491 on Lina Ortega, status review | _____ |  |
-| Wed 14: Takes Lina's call, she says it is a different Ortega | _____ |  |
-| Wed 14: Drafts memo points, including Lina's 30% of Ortega Freight | _____ |  |
-| Wed 14: Asks Elena to let her note the match, Elena says only she clears reviews | _____ |  |
-| Wed 14: Returns to her points, the screening line is gone | _____ |  |
-| Wed 14: Rereads the email, $600k goes to Ortega Freight | _____ |  |
-| Thu 15: Reads parent financials, the subsidiary is 34% of revenue | _____ |  |
-| Thu 15: Searches for the subsidiary accounts, none | _____ |  |
-| Thu 15: Asks Marcus for them, no reply by 18:05 | _____ |  |
-| Fri 16: Opens the draft copied from the 2025 review | _____ |  |
-| Fri 16: Rechecks screening, still review | _____ |  |
-| Fri 16: Searches again for the subsidiary accounts, still none | _____ |  |
-| Fri 16: Checks the 22 October committee slot, not confirmed | _____ |  |
-| Fri 16: Reopens the draft, recommendation still blank | _____ |  |
+| Mon 12: Reads Marcus's request | Automate | Agent: facts sit in prose, not fields |
+| Mon 12: Tells Dana it is a straight increase | Delete | Called it before checking anything |
+| Mon 12: Checks the client record and meeting note | Automate | Code: structured fields |
+| Mon 12: Returns to the email, does not ask about logistics | Delete | A reread that found nothing; the first read should have caught it |
+| Tue 13: Finds the Q3 2024 breach | Automate | Code: fixed test against the 2.0x floor |
+| Tue 13: Searches Harbor & Co, not there | Automate | Code: document lookup |
+| Tue 13: Gets Elena's message asking where the waiver is | Delete | Only asked because the file doesn't say |
+| Tue 13: Finds the waiver under Harbor Logistics | Automate | Code: Atlas holds the former name |
+| Tue 13: Goes to "Move to…", does not move it | Human | Closes a covenant flag, unblocks $3.4m. Hers |
+| Wed 14: Reads NS-4491, status review | Automate | Code: screen.status returns it |
+| Wed 14: Takes Lina's call | Delete | Unrecorded, pushed toward a false clear |
+| Wed 14: Drafts memo points in Notes | Delete | Shadow doc; the screening line fell out of it |
+| Wed 14: Asks Elena to note the match | Delete | One-off. The rule gets encoded |
+| Wed 14: Returns to her points, screening line gone | Delete | Consequence of the shadow doc |
+| Wed 14: Rereads the email, $600k to Ortega | Delete | Second reread of a fact available Monday |
+| Thu 15: Reads parent financials, 34% subsidiary | Automate | Agent: footnote buried in a PDF |
+| Thu 15: Searches for the subsidiary accounts | Automate | Code: document lookup |
+| Thu 15: Asks Marcus, no reply | Human | Client-facing. System drafts, she sends |
+| Fri 16: Opens the draft copied from 2025 | Delete | How "waiver on file" survived a year |
+| Fri 16: Rechecks screening | Automate | Code: watch for the change, don't re-look |
+| Fri 16: Searches again for the pack | Automate | Code: same watch |
+| Fri 16: Checks the committee slot | Automate | Code: a read. Confirming it stays human |
+| Fri 16: Reopens the draft, recommendation blank | Human | Judgment, then her signature |
 
 ## Scores
 
