@@ -89,11 +89,27 @@ It doesn't end at Elena. Committee comes after, then the minute and the Ledger b
 
 A tick means the step scores high on that question.
 
-_____
+| Step | How often | What it costs today | How easily it’s fixed | Can you read the data | Who would use it | Highs |
+|---|---|---|---|---|---|---|
+| Mon 12: Reads Marcus's request |  |  |  |  | ✓ | 1 |
+| Mon 12: Checks the client record and meeting note |  |  |  | ✓ | ✓ | 2 |
+| Tue 13: Finds the Q3 2024 breach |  |  |  | ✓ | ✓ | 2 |
+| Tue 13: Searches Harbor & Co, not there |  | ✓ | ✓ | ✓ | ✓ | 4 |
+| Tue 13: Finds the waiver under Harbor Logistics |  | ✓ |  | ✓ | ✓ | 3 |
+| Wed 14: Reads NS-4491, status review |  | ✓ | ✓ | ✓ | ✓ | 4 |
+| Thu 15: Reads parent financials, 34% subsidiary |  |  |  |  | ✓ | 1 |
+| Thu 15: Searches for the subsidiary accounts |  | ✓ | ✓ | ✓ | ✓ | 4 |
+| Fri 16: Rechecks screening |  | ✓ | ✓ | ✓ | ✓ | 4 |
+| Fri 16: Searches again for the pack |  | ✓ | ✓ | ✓ | ✓ | 4 |
+| Fri 16: Checks the committee slot |  |  |  |  | ✓ | 1 |
 
 ## The step to build first
 
-**_____**
+**Tue 13: Searches Harbor & Co, not there**
+
+Tue 13: Searches Harbor & Co for the waiver. It links to the two most common return reasons in the sample: missing source document (14 of 30) and wrong legal entity (9 of 30). `vault.lookup` can read what it needs, and the same lookup serves the later searches for the subsidiary accounts. It also matches my Module 1 pitch.
+
+The lookup only reports where a file is. Moving it stays with Priya.
 
 ## Success agreement
 
