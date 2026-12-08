@@ -115,4 +115,20 @@ The lookup only reports where a file is. Moving it stays with Priya.
 
 Written with Claude Code from your conversation with Elena (`personas/elena.md`), then edited. It has six parts: inputs, output, what counts as correct, the golden set, the data request, and what passing unlocks.
 
-_____
+### Success agreement: Vault document lookup
+
+Step: For a facility increase, the system checks Vault for each document the credit policy requires, and reports where each one is.
+
+1. Inputs. The system reads the client's legal entity from Atlas (atlas.read). For each required document type, it reads the folder path from Vault (vault.lookup) and whether the file is filed under that legal entity. It reads nothing else, so anything outside those two sources is reported as not checked.
+
+2. Output. For each required document, it writes one line: found or not found, the folder path, and whether the document is filed under the entity Atlas names. Every missing or misfiled document is listed as an open blocker. It never moves, files, sends, clears or books anything, and it never says the file is ready.
+
+3. What counts as correct. A file passes only if the output names every blocker Elena labelled and says where each one is. It must not call the file ready while a blocker is open. When it can't confirm a document, it says so, names what it looked for and where, and treats the document as an open blocker. One missed blocker fails the file, however well the output reads.
+
+4. The golden set. Twenty to thirty real past files, none invented. They include returned files from the returns sample covering all four return reasons, some files that went through with no return, and at least one file with a block status. Elena labels the expected blockers on every file and decides wherever the policy is unclear. The vendor does not label its own test.
+
+5. The data request. We need the past files described in part 4, taken from the returns sample. Elena pulls them herself and labels them as she goes. It takes about two weeks around her other reviews, so the request goes in now, before the build starts, not once it's ready.
+
+6. What passing unlocks. If the lookup passes on the golden set, Elena agrees it can move to the next stage of the pilot, and nothing more. Anything new, such as drafting the recommendation, needs a new agreement.
+
+Signed: ______________ (Elena Voss, compliance) Date: ________
