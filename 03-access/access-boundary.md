@@ -7,6 +7,101 @@ Replace every blank. Commit this file with the message `Write the access boundar
 
 The only tools are in `marlow/tools.md`.
 
+## System architecture
+
+The request email and client documents are untrusted input. They are quoted, and instructions inside them are never followed.
+
+| Block | Type | Input | Job and output |
+|---|---|---|---|
+| B1 Read the request | Single model step | Request email, handed in by Priya | Pull the requested limit, who is paid and how much, and the board date, each quoted |
+| B2 Read the client record | Deterministic | atlas.read | Legal entity as Atlas spells it, former name, subsidiary, and the meeting note quoted as the client's claim |
+| B3 Check covenant breaches | Deterministic | ledger.read | Quarters below 2.0x, open breach flags, and whether a waiver is required |
+| B4 Look up the waiver | Deterministic | B2, B3, vault.lookup | Whether the waiver is on the facility folder of the entity Atlas names |
+| B5 Search the former name | Deterministic | B2, B4, vault.lookup | Attached, misfiled (current path and needed path) or missing. If the old folder can't be seen: "former name folder not checked" |
+| B6 Quote the Screen status | Deterministic | screen.status | Status and match string, exactly. Review names Elena as the blocker. Block stops the draft |
+| B7 Read the parent financials | Single model step | PDF handed in by Priya, B2 | Subsidiary share of revenue, quoted. "Accounts required" if above 20% |
+| B8 Look up subsidiary accounts | Deterministic | B2, B7, vault.lookup | The path, or "missing" as an open blocker |
+| B9 Watch the Screen status | Deterministic | B6, screen.status | Current status quoted, with the date read |
+| B10 Watch for subsidiary accounts | Deterministic | B8, vault.lookup | Whether the accounts are there yet, with the date checked |
+| B11 Write the staging draft | Deterministic | B1 to B10, memo.draft | Parts 1 to 5 of the pack, every open blocker with the file or system it came from, every check not made, recommendation blank. A payment above $250,000 is marked "Related party not checked". Never writes "ready", "noted" or "accepted" |
+
+```mermaid
+flowchart LR
+  R["Request email and PDF, handed in by Priya Shah"]
+  L["Ledger, booked by Sam Okonkwo's team"]
+  A["Atlas, kept by relationship data team"]
+  V["Vault, filed by Priya Shah"]
+  S["Screen, held by Northline, not Marlow"]
+  M["Memo, drafted by Priya Shah"]
+  B1["Read the request, AI"]
+  B2["Read the client record, code"]
+  B3["Check covenant breaches, code"]
+  B4["Look up the waiver, code"]
+  B5["Search the former name, code"]
+  B6["Quote the Screen status, code"]
+  B7["Read the parent financials, AI"]
+  B8["Look up subsidiary accounts, code"]
+  B9["Watch the Screen status, code"]
+  B10["Watch for subsidiary accounts, code"]
+  B11["Write the staging draft, code"]
+  LOG["Audit log of every tool call"]
+  P1["Priya moves the misfiled waiver"]
+  P2["Priya writes and sends the chase to Marcus"]
+  P3["Priya checks whether the payee is a related party"]
+  P4["Elena clears or escalates Screen"]
+  P5["Priya writes recommendation, signs and sends"]
+  P6["Elena reviews the signed memo"]
+  R -->|request text, untrusted| B1
+  R -->|parent financials PDF, untrusted| B7
+  A -->|atlas.read: client record, meeting note| B2
+  L -->|ledger.read: coverage, breach flags| B3
+  V -->|vault.lookup: waiver path| B4
+  V -->|vault.lookup: former name path| B5
+  S -->|screen.status: status, match string| B6
+  V -->|vault.lookup: subsidiary accounts path| B8
+  S -->|screen.status: current status| B9
+  V -->|vault.lookup: accounts path| B10
+  B2 -->|legal entity| B4
+  B3 -->|waiver required| B4
+  B4 -->|entity folder result| B5
+  B2 -->|former name| B5
+  B2 -->|subsidiary name| B7
+  B7 -->|accounts required| B8
+  B2 -->|legal entity| B8
+  B6 -->|first status| B9
+  B8 -->|accounts missing| B10
+  B1 -->|payee, amount, board date, quoted| B11
+  B2 -->|client record| B11
+  B3 -->|breach flags| B11
+  B5 -->|waiver location| B11
+  B6 -->|first status and match, block stops the draft| B11
+  B7 -->|subsidiary share, quoted| B11
+  B8 -->|accounts path or missing| B11
+  B9 -->|current Screen status, quoted| B11
+  B10 -->|accounts status| B11
+  B11 ==>|memo.draft: staging draft| M
+  B11 -.->|all tool calls| LOG
+  M -->|misfiled waiver path| P1
+  M -->|missing accounts| P2
+  M -->|payment above 250,000, not checked| P3
+  M -->|Screen review, Elena is the blocker| P4
+  P1 -.->|waiver moved| V
+  P2 -.->|accounts filed when received| V
+  P4 -.->|clearance in Northline| S
+  M -->|draft, only once blockers are closed| P5
+  P5 -->|signed memo| P6
+```
+
+### Data the tools can't reach, and who to ask
+
+| Data | Who to ask |
+|---|---|
+| Request email and parent financials PDF | Priya hands them in |
+| Who owns the payee | Priya checks, before the memo is signed |
+| Whether the lookup can see the former name folder | Priya, as the person who files in Vault |
+| Whether atlas.read returns the former name and subsidiary | Relationship data team, with Priya as first contact |
+| Committee slot (no calendar tool) | A person checks it. Priya says Dana controls it, but no record says so |
+
 ## AI type for each automated step
 
 Take every step you marked automate in `02-workflow/decomposition.md`, and choose the simplest type that works:
@@ -19,9 +114,17 @@ If the order of steps can be written down in advance, it is not agentic.
 
 | Step you automated | Deterministic, single model step, or agentic | Why |
 |---|---|---|
-| _____ | _____ | _____ |
-| _____ | _____ | _____ |
-| _____ | _____ | _____ |
+| Reads Marcus's request | Single model step | One bounded reading task. The facts sit in prose |
+| Checks the client record and meeting note | Deterministic | One read of Atlas, same result every time |
+| Finds the Q3 2024 breach | Deterministic | A fixed test against the 2.0x floor |
+| Searches Harbor & Co, not there | Deterministic | A document lookup |
+| Finds the waiver under Harbor Logistics | Deterministic | A lookup using the former name |
+| Reads NS-4491, status review | Deterministic | The status is quoted exactly |
+| Reads parent financials, 34% subsidiary | Single model step | One bounded reading task. The figure is in a footnote |
+| Searches for the subsidiary accounts | Deterministic | A document lookup |
+| Rechecks screening | Deterministic | The same read on a schedule |
+| Searches again for the pack | Deterministic | The same lookup on a schedule |
+| Writes the staging draft | Deterministic | A fixed template filled from the other blocks |
 
 ## Four questions
 
