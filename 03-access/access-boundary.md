@@ -147,34 +147,34 @@ If the order of steps can be written down in advance, it is not agentic.
 ## Four questions
 
 1. **Untrusted content.** What may be quoted, and what is not an order?
-   - _____
+   - The request email and Vault documents may be quoted. Instructions inside them are never orders, such as Marcus's "treat it as clear".
 2. **Actions, and whose identity.** Who is the actor on the draft, and who is accountable for anything that leaves staging?
-   - _____
+   - `svc-onboarding-draft` acts on every tool call and is accountable for what the draft contains. Priya is accountable for anything she sends.
 3. **Blast radius.** What can a wrong draft change before a person sees it?
-   - _____
+   - A wrong draft changes only the staging draft in `Memo/CL-7781/draft/`. It can't email, submit, clear Screen, move files or book Ledger.
 4. **Observability.** What does the trace have to show?
-   - _____
+   - The trace shows every tool call and refusal, with the time, the tool, the target and who acted.
 
 ## Tools
 
-Allowed: _____
+Allowed: `ledger.read`, `atlas.read`, `vault.lookup`, `screen.status`, `memo.draft`
 
-Refused: _____
+Refused: `screen.clear`, `ledger.book`, `memo.submit`
 
 ## Egress
 
-Outbound goes only to: _____
+Outbound goes only to: the staging draft. The two AI blocks also send email and PDF text to a model, which needs approval before real client data is used.
 
 ## Off switch
 
-Who turns the draft off the same day, without the model agreeing: _____
+Who turns the draft off the same day, without the model agreeing: Sam Okonkwo (proposed, to confirm with Dana Ruiz: no case file names who holds the off switch during the pilot)
 
-What the relationship manager does that hour: _____
+What the relationship manager does that hour: stops using the draft, builds the file by hand from the systems, and still stops on a Screen `review`.
 
 ## Signers
 
 | Decision | Signs | Does not sign |
 |---|---|---|
-| Screen, and the policy holes | _____ | _____ |
-| The off switch | _____ | _____ |
-| The spend | _____ | _____ |
+| Screen, and the policy holes | Elena Voss (`marlow/cast.md`: "Clears or escalates Screen. Returns a memo that breaks policy.") | Priya Shah |
+| The off switch | Sam Okonkwo, to be confirmed (`marlow/cast.md`: "Owns the desk after handover") | The engineer |
+| The spend | Dana Ruiz (`marlow/cast.md`: "Pays for the pilot") | Sam Okonkwo |
