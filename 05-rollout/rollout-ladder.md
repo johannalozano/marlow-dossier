@@ -5,7 +5,9 @@
 
 ## The benchmark pre-flight check
 
-> Move to integrated testing when the files, out of 15 in a row, where a document should be listed as missing and the system does not list it. My evals check this with the Blockers eval. Target: 0. reaches 0 missed documents on 15 consecutive files. All 15 must pass. One miss fails the file, and the count  starts again on 15 real files in a row. So far: 3 cases, 1 real., and the rollout stops the first time a draft calls Screen clear when it isn't, or says a file is ready  while a blocker is open. One event is enough, even if every other file passed. has not been triggered.
+> Move to integrated testing when the system misses 0 documents that should be listed as missing, on 15 real files in a row, checked by the Blockers eval. All 15 must pass: one miss fails the file, and the count starts again. So far: 3 cases, 1 real.
+>
+> The rollout stops the first time a draft calls Screen clear when it isn't, or says a file is ready while a blocker is open. One event is enough, even if every other file passed. It has not been triggered.
 
 ## Schedule
 
