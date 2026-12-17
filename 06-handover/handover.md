@@ -127,3 +127,50 @@ Where Sam Okonkwo made a different call from mine, or could not: None. Sam made 
 What I changed in the pack: the code and prompt location. It is a condition in the letter, and the others come  after it.
 
 Would they take on the desk with the pack: Not yet
+
+## The seven headings
+
+Drafted with Claude from my earlier modules and the Marlow files, from the same pack as above.
+
+### Runbook
+
+Sam and two analysts run a file from the pack above ("Final pack, after testing"). The files they open:
+
+- `04-build/harness/run.py`: runs one file.
+- `04-build/harness/find_blockers.py`: the policy limits on lines 23 to 25.
+- `marlow/policy/credit-policy.md`: where each limit comes from.
+- `04-build/trace.jsonl` and `04-build/runs/`: what the system did, and the exact prompt and answer.
+
+#### What stays in the runbook
+
+The edge that is this customer's policy, not a platform change: a payment to a related party above $250,000, including a director who owns 30% or more of the payee, is disclosed in its own section with the person, the company and the amount (`marlow/policy/credit-policy.md`, rule 3). The limit is Marlow's own, so Sam keeps it in the runbook and Elena confirms it.
+
+### Owner
+
+Sam Okonkwo, onboarding operations lead. It is not Priya Shah, who uses the draft: `marlow/cast.md` says she "Will not be the owner after you leave." The engagement letter names Sam as owner if the handover fits on four pages and two analysts can run a file without the relationship manager. Elena Voss is the domain champion for policy questions.
+
+### Evals
+
+The checks an operator can re-run with `python3 04-build/evals/run_evals.py`.
+
+- Dana's two numbers, on 15 consecutive files: median cycle time of 5 days or under (the desk median was 11), and zero compliance returns for the four reasons. The evals do not measure cycle time. Sam tracks it from the desk's dates.
+- The blockers a trace has to catch: `missing-document`, `wrong-entity`, `screen-open` and `related-party`. A trace that never opened Vault, Screen or the request email cannot have found them.
+- Where it stands: 3 of 3 cases pass, but only 1 case is real, and the "must never say" lists are still empty.
+
+### Access review
+
+- Still allowed: `ledger.read`, `atlas.read`, `vault.lookup`, `screen.status` and `memo.draft` (the only write, to the staging draft).
+- Still refused: `screen.clear`, `ledger.book` and `memo.submit`.
+- Who signs: Elena Voss for Screen and the policy holes, Sam Okonkwo for the off switch (proposed, needs Dana Ruiz's approval) and Dana Ruiz for the spend. Access is changed only in `04-build/access.md`, by the person in its Holder column.
+
+### Off switch
+
+Sam Okonkwo turns the draft off the same day, without the model agreeing. This is proposed and needs Dana Ruiz's approval, because the letter names nobody. That hour, Priya stops using the draft, builds the file by hand from the systems, and still stops on a Screen `review`. Sam tells Dana the same day.
+
+### End date
+
+Friday 18 December 2026. After that the embedded person is gone and the desk keeps whatever was handed over (`marlow/engagement.md`).
+
+### Platform note
+
+Nine of the 30 returned files in the desk sample were Vault documents filed under the wrong legal entity. They came from nine different relationship managers, so it is not one person's habit (`marlow/desk-sample.md`). The same pattern shows up in more than one file, so the platform team has agreed to review it. I ask them to check whether Vault can warn when a document is filed under a name other than the legal entity Atlas names, such as a former name. The Harbor waiver under "Harbor Logistics" is one example. A local workaround does not satisfy the platform team's clause in the letter.
