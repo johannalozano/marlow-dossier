@@ -35,6 +35,61 @@ One row per line of your notes, in order. The records do not name an owner for m
 | Fri 16: Checks the 22 October committee slot, not confirmed | Priya | Calendar | Nothing | Dana, according to Priya. No record read. |
 | Fri 16: Reopens the draft, recommendation still blank | Priya | Memo | Nothing. The draft has no recommendation. | Priya writes it and signs, per credit-policy item 4 |
 
+### Process map flowchart
+
+The same 23 steps as the table above, one column per day. Red steps happen outside the systems, or are unofficial.
+
+```mermaid
+flowchart LR
+  subgraph MON[Monday 12]
+    direction TB
+    S1[Priya reads Marcus's request, Mail]
+    S2[Priya tells Dana a straight increase, Chat]
+    S3[Priya checks client record and meeting note, Atlas]
+    S4[Priya returns to email, payee unchecked, Mail]
+  end
+  subgraph TUE[Tuesday 13]
+    direction TB
+    S5[Priya finds Q3 2024 breach, flag open, Ledger]
+    S6[Priya searches Harbor and Co for waiver, none, Vault]
+    S7[Elena asks where the waiver is, Chat]
+    S8[Priya finds waiver under Harbor Logistics, Vault]
+    S9[Priya hovers Move to and stops, Vault]
+  end
+  subgraph WED[Wednesday 14]
+    direction TB
+    S10[Priya reads NS-4491, status review, Screen]
+    S11[Priya takes Lina's call, different Ortega, Phone]
+    S12[Priya drafts memo points incl Lina 30 percent, Notes]
+    S13[Priya asks Elena to note the match, Chat]
+    S14[Priya returns to notes, screening line gone, Notes]
+    S15[Priya rereads email, 600k to Ortega Freight, Mail]
+  end
+  subgraph THU[Thursday 15]
+    direction TB
+    S16[Priya reads parent financials, subsidiary 34 percent, Mail]
+    S17[Priya searches for subsidiary accounts, none, Vault]
+    S18[Priya asks Marcus for them, no reply, Mail]
+  end
+  subgraph FRI[Friday 16]
+    direction TB
+    S19[Priya opens draft copied from 2025 review, Memo]
+    S20[Priya rechecks screening, still review, Screen]
+    S21[Priya searches again for accounts, none, Vault]
+    S22[Priya checks 22 October slot, unconfirmed, Calendar]
+    S23[Priya reopens draft, recommendation blank, Memo]
+  end
+  S1 --> S2 --> S3 --> S4
+  S5 --> S6 --> S7 --> S8 --> S9
+  S10 --> S11 --> S12 --> S13 --> S14 --> S15
+  S16 --> S17 --> S18
+  S19 --> S20 --> S21 --> S22 --> S23
+  MON --> TUE --> WED --> THU --> FRI
+  FRI -.-> E[Elena reviews, then committee, then minute]
+  classDef outside fill:#fde8e8,stroke:#c0392b
+  class S2,S11,S12,S14,S22 outside
+```
+
 ### One gap I checked
 
 harbor-request.md: the email says "before our board on 23 October." atlas.md says "before the 23 October board." Priya says "the 24th" aloud on Monday and writes "board 24 Oct" in her Notes on Wednesday. Confirmed.
