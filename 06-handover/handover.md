@@ -100,8 +100,8 @@ Marlow pilot: who does what, and one runbook entry
   Missing from the files
   - Sam's skills: whether Sam can edit and run Python code.
   - The analysts: who the two analysts are.
-  - Where the code lives: where the code and prompt will live after 18 December, and who can change them. Today they're
-    only in the FDE's repo.
+  - Where the code lives: after 18 December the code and prompt move from the FDE's repo to a Marlow-owned location, to be
+    named with Sam and Marlow IT. Sam and the two analysts, to be named, are the people allowed to change them.
   - The off switch: whether Dana has approved Sam for it.
   - Elena's agreement: whether Elena has agreed to be the domain champion.
   - Contacts: contact details and hours for Sam, Elena, the platform team and Marlow IT.
@@ -110,7 +110,7 @@ Marlow pilot: who does what, and one runbook entry
 
 Kept: A policy limit in find_blockers.py is blank or out of date, so a rule is skipped and the draft says "None found by the rules" on a file that has a blocker.
 
-Why: Why: it is the only failure that makes a bad file look clean, and no user would notice. Check: after any policy change, update the limits and rerun all three cases.
+Why: it is the only failure that makes a bad file look clean, and no user would notice. Check: after any policy change, update the limits and rerun all three cases.
 
 ## How it held up
 
