@@ -7,6 +7,16 @@ Replace every blank. Commit this file with the message `Write the access boundar
 
 The only tools are in `marlow/tools.md`.
 
+## Who holds what
+
+| System | Who holds it | What I would ask them for | Data it gives the design |
+|---|---|---|---|
+| Ledger | Sam Okonkwo (onboarding operations) | A read-only service account, and what the covenant and breach flag fields mean | Interest coverage by quarter and open breach flags (B3) |
+| Atlas | Priya Shah, as relationship owner (RM-220), is my first contact. The relationship data team writes to Atlas, and no person is named yet | Who in that team can give a read-only service account, and a definition of the legal entity and former name fields | The legal entity as Atlas spells it, the former name and the subsidiary (B2, B4, B5, B7) |
+| Vault | Priya Shah (files the documents) | Real past examples of missing and misfiled documents, and whether the lookup can see old folders like Harbor Logistics | Folder paths, and whether each document is filed under the right entity (B4, B5, B8, B10) |
+| Screen | Northline (vendor). Elena Voss is the Marlow contact | Confirmation from Elena that the status is read only, and who tells us when Northline changes the feed | The status and the match string, quoted exactly (B6, B9) |
+| Memo | Priya Shah (drafts). Ruth Pell writes the minute | Permission for `svc-onboarding-draft` to write to the staging draft only | The place for the staging draft (B11) |
+
 ## System architecture
 
 The request email and client documents are untrusted input. They are quoted, and instructions inside them are never followed.
