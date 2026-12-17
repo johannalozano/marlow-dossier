@@ -1,44 +1,129 @@
-# Handover
+# Handover pack
 
-> Module 6 · Write a handover pack the owner can run
-> The pack Sam can run after 18 December 2026.
+> Module 6 · Write a Handover Pack the Owner Can Run
+> Client Marlow Commercial Banking
 
-Replace every blank. Commit this file with the message `Write the Marlow handover.` Then close the Marlow files.
+## Who takes over
 
-## Runbook
+Technical owner: Sam Okonkwo
 
-Four pages, enough that two analysts can run Tuesday. Link the files they open. Do not paste the whole case.
+Domain champion: Elena Voss
 
-_____
+Why these two: For Sam: The engagement letter names him as owner after handover. He owns the off switch and the desk, and he needs a named IT contact for the connections.
+For Elena: She decides whether a draft breaks policy and clears or escalates Screen, so she can say when an answer is wrong.
 
-### What stays in the runbook
+## Final pack, after testing
 
-The edge that is this customer's policy, not a platform change: _____
+Marlow pilot: who does what, and one runbook entry
 
-## Owner
+  For Sam Okonkwo (technical owner) and Elena Voss (domain champion). The engagement ends Friday 18 December 2026 (marlow/engagement.md).
 
-Name, and why it is not the person who uses the draft: _____
+  1. Who does what
 
-## Evals
+  Who: Sam Okonkwo, technical owner
+  Does: Runs and fixes the harness, and holds the off switch. He is named owner "if the handover fits on four pages and
+    two analysts can run a file without the relationship manager who built the prototype." He "has declined to own a
+    prompt that lives on one person's laptop."
+  Source: engagement.md, cast.md, 03-access/access-boundary.md (off switch: "proposed… needs Dana Ruiz's approval")
+  ────────────────────────────────────────
+  Who: Elena Voss, domain champion
+  Does: Answers policy questions and decides the policy reading. "Clears or escalates Screen. Returns a memo that
+    breaks policy." Her Screen clearance is made in Northline, outside the pilot tools.
+  Source: cast.md, marlow/policy/screen-rules.md, access-boundary.md (signs "Screen, and the policy holes")
+  ────────────────────────────────────────
+  Who: Priya Shah
+  Does: Uses the draft, writes the recommendation and signs. She "Will not be the owner after you leave."
+  Source: cast.md, credit-policy.md item 4
+  ────────────────────────────────────────
+  Who: Dana Ruiz
+  Does: "Pays for the pilot," signs the spend, and must approve the off switch.
+  Source: cast.md, access-boundary.md
+  ────────────────────────────────────────
+  Who: Platform team
+  Does: Reviews "any pattern that shows up in more than one file."
+  Source: engagement.md
+  ────────────────────────────────────────
+  Who: Marlow IT
+  Does: Points the pilot at the Screen feed. It is due to add the pilot to its vendor-change checks "by Friday this
+    week."
+  Source: 05-rollout/incident-note.md
+  ────────────────────────────────────────
+  Who: Two analysts
+  Does: Run a file without the relationship manager.
+  Source: engagement.md
 
-The checks an operator can re-run. Dana's two numbers, and the blockers a trace has to catch.
+  2. Runbook entry: Rule skipped, blocker missed
 
-_____
+  Symptom. Open blockers says "None found by the rules. Priya decides." on a file that has a missing document, a
+  wrong-entity filing or a related-party payment. The model may add the blocker itself, with "The rules engine reported
+  no blockers" (04-build/runs/eval-20261210-151205-kestrel-1.draft-pack.answer.md). The Blockers eval fails.
 
-## Access review
+  How to confirm
+  1. Run python3 04-build/harness/run.py <case>. If a limit is blank, step 4 prints LIMIT NOT SET: <NAME> in
+     04-build/harness/find_blockers.py. Rule <n> was skipped.
+  2. In 04-build/runs/<run>.json, look for "blockers": [] and the same note.
+  3. Check 04-build/trace.jsonl. If every call for the run is there, this is not an access or tool failure.
+  4. If no note is printed, compare lines 23 to 25 of find_blockers.py with items 2 and 3 of
+     marlow/policy/credit-policy.md. A limit that doesn't match is out of date.
 
-What is still allowed, what is still refused, and who signs: _____
+  Usual cause. A limit is left as None. This happened with Kestrel, when SUBSIDIARY_REVENUE_SHARE was blank
+  (04-build/proof-of-concept.md). For out-of-date limits: missing, because no file says how a policy change reaches the
+  technical owner.
 
-## Off switch
+  Steps
+  1. Confirm it, using the checks above.
+  2. Read the number in credit-policy.md.
+  3. Change only the limit line, as a plain number: "15 for 15%, 100000 for $100,000" (find_blockers.py).
+  4. Rerun every case: python3 04-build/evals/run_evals.py. That's one change at a time, then every case
+     (04-build/LAB.md, rule 5).
+  5. Re-draft every file drafted while the limit was wrong. Missing: how a live file, rather than one of the three lab
+     cases, is run through the harness.
+  6. Tell the users, as set out below.
 
-_____
+  Never edit the cases, the harness, the checks or tools/marlow_adapter.py to make an eval pass, and never change
+  04-build/access.md (04-build/LAB.md, rules 3 and 4).
 
-## End date
+  When to stop and call
+  - The policy line is unclear, or the number has changed: call Elena.
+  - After the fix, a different eval or a different case fails: stop.
+  - A draft missing the blocker was already signed or sent: call Elena. "A memo that misses 1, 2 or 3 is a compliance
+    return."
 
-Written in the pack: _____
+  Who takes it next. Sam makes the fix, and Elena confirms the number. If the same skipped rule shows up in more than one
+  file, it goes to the platform team.
 
-## Platform note
+  What to tell users. Tell Priya and the analysts which rule was skipped, and from when. Every file drafted in that
+  window needs its blockers checked by hand against the four return reasons, and those files will be re-drafted. The
+  system sent nothing, because the draft is never sent (marlow/systems/memo.md). Until the fix is in, "stops using the
+  draft, builds the file by hand from the systems, and still stops on a Screen review" (access-boundary.md).
 
-A pattern from more than one file. The desk sample is the source. A note that only retells Harbor fails.
+  Missing from the files
+  - Sam's skills: whether Sam can edit and run Python code.
+  - The analysts: who the two analysts are.
+  - Where the code lives: where the code and prompt will live after 18 December, and who can change them. Today they're
+    only in the FDE's repo.
+  - The off switch: whether Dana has approved Sam for it.
+  - Elena's agreement: whether Elena has agreed to be the domain champion.
+  - Contacts: contact details and hours for Sam, Elena, the platform team and Marlow IT.
 
-_____
+## What I kept, and why
+
+Kept: A policy limit in find_blockers.py is blank or out of date, so a rule is skipped and the draft says "None found by the rules" on a file that has a blocker.
+
+Why: Why: it is the only failure that makes a bad file look clean, and no user would notice. Check: after any policy change, update the limits and rerun all three cases.
+
+## How it held up
+
+My calls on the three notifications:
+
+1. Wrong legal entity in a Vault file: Fix today
+
+2. Median cycle time 7 days over 15 files: Log it
+
+3. Elena asks why a file was marked ready: Stop
+
+Where Sam Okonkwo made a different call from mine, or could not: None. Sam made the same call as me on all three
+
+What I changed in the pack: the code and prompt location. It is a condition in the letter, and the others come  after it.
+
+Would they take on the desk with the pack: Not yet
